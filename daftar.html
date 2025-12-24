@@ -1,0 +1,206 @@
+TAMPILAN KEDUA UNTUK PIHAK PENGADILAN
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Akta Pendaftaran – Perjanjian Bersama</title>
+<style>
+  /* styling sama persis – dipotong agar ringkas */
+  @page{margin:2cm}
+  body{margin:0;font-family:"Times New Roman",serif;font-size:11pt;line-height:1.4;color:#000;background-image: url("dg.jpg");}
+  .container{max-width:800px;margin:60px auto;background:#fff;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.15);padding:40px}
+  .kop,.alamat{text-align:center;font-family:"Times New Roman",serif}
+  .kop{font-size:11pt;font-weight:bold}
+  .alamat{font-size:8pt;font-weight:bold}
+  h2{font-size:11pt;font-weight:bold;text-align:center;margin:14pt 0 6pt}
+  h2 u{text-decoration:underline}
+  .center{text-align:center;font-size:11pt;font-weight:bold;margin:8pt 0 4pt}
+  .indent{margin-left:60pt}
+  .data-row{display:flex;margin-bottom:2pt;align-items:center}
+  .label-input{flex:0 0 110pt;font-family:"Times New Roman",serif;font-size:11pt}
+  .colon{flex:0 0 10pt}
+  .data-row input{border:none;border-bottom:1.5px solid #000;font-size:11pt;background:transparent;font-family:"Times New Roman",serif}
+  .del-btn{margin-left:4pt;font-size:9pt;padding:2px 4px;color:#fff;background:#e74c3c;border:none;border-radius:3px;cursor:pointer;display:none}
+  .sign-box{width:45%;text-align:center;vertical-align:top}
+  .sign-box input{width:90%;margin-top:60pt;text-align:center;border:none;border-bottom:1.5px solid #000;background:transparent;font-size:11pt;font-family:"Times New Roman",serif}
+  button{margin:4pt 0;font-size:9pt;padding:4px 6px;cursor:pointer}
+  .small-btn{font-size:9pt;padding:4px 6px;margin-right:4px}
+  #btnSimpan{display:block;margin:40px auto 0;padding:12px 24px;font-size:14px;font-weight:bold;color:#fff;background:#007bff;border:none;border-radius:6px;cursor:pointer}
+  #btnSimpan:hover{background:#0056b3}
+  .btn-nav{text-align:center;margin:30px auto}
+  .btn-nav button{margin:0 10px;padding:10px 20px;font-size:14px;border:none;border-radius:6px;cursor:pointer}
+  .btn-kembali{background:#6c757d;color:#fff}
+  .btn-lihat{background:#28a745;color:#fff}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Kop -->
+  <div class="kop">
+    MAHKAMAH AGUNG REPUBLIK INDONESIA<br>
+    DIREKTORAT JENDERAL BADAN PERADILAN UMUM<br>
+    PENGADILAN TINGGI PALEMBANG<br>
+    PENGADILAN NEGERI PALEMBANG
+  </div>
+  <div class="alamat">
+    Jalan Kapten A. Rivai Nomor 16 Kelurahan Sungai Pangeran Kecamatan Ilir Timur I<br>
+    Kota Palembang, Sumatera Selatan 30129, www.pn-palembang.go.id, pnpalembang@gmail.com
+  </div>
+  <hr>
+
+  <h2>FORMULIR PENDAFTARAN<br><u>PERJANJIAN BERSAMA MELALUI BIPARTIT</u></h2>
+  <p class="center">Nomor : <input type="text" id="nomorAkta" style="width:160pt"> Plg</p><br>
+
+  <p class="indent">Pada hari ini
+    <select id="hari"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option></select> tanggal
+    <select id="tanggal"><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select>
+    <select id="bulan"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option>November</option><option>Desember</option></select>
+    <select id="tahun"><option>2025</option><option>2026</option><option>2027</option></select>, telah didaftarkan Perjanjian Bersama Bipartit, antara :
+  </p>
+
+  <!-- PIHAK PERTAMA -->
+  <div class="indent">
+    <div id="pihak1">
+      <div class="data-row">
+        <span class="label-input">1. Nama</span><span class="colon">:</span>
+        <input type="text" placeholder="Isi data">
+        <button type="button" class="del-btn" onclick="removeRow(this,'pihak1')">X</button>
+      </div>
+    </div>
+    <button type="button" class="small-btn" onclick="addRow('pihak1')">+ Tambah Kolom</button>
+    <button type="button" class="small-btn" id="hapusBtn1" onclick="toggleDel('pihak1',this)">Hapus Kolom</button>
+  </div>
+
+  <p class="indent">Dalam hal ini bertindak untuk dan atas nama <input type="text" id="atasNama1" style="width:100pt">, Selanjutnya dalam Perjanjian Bersama ini disebut <strong><u>PIHAK PERTAMA :</u></strong></p>
+  <h3 class="center">Dengan</h3><br>
+
+  <!-- PIHAK KEDUA -->
+  <div class="indent">
+    <div id="pihak2">
+      <div class="data-row">
+        <span class="label-input">1. Nama</span><span class="colon">:</span>
+        <input type="text" placeholder="Isi data">
+        <button type="button" class="del-btn" onclick="removeRow(this,'pihak2')">X</button>
+      </div>
+    </div>
+    <button type="button" class="small-btn" onclick="addRow('pihak2')">+ Tambah Kolom</button>
+    <button type="button" class="small-btn" id="hapusBtn2" onclick="toggleDel('pihak2',this)">Hapus Kolom</button>
+  </div>
+
+  <p class="indent">Dalam Perjanjian ini bertindak untuk dan atas nama <input type="text" id="atasNama2" style="width:100pt">, yang selanjutnya dalam perjanjian ini disebut <strong><u>PIHAK KEDUA :</u></strong></p>
+
+  <!-- TANGGAL & SURAT KUASA -->
+  <p class="indent">Yang mana Perjanjian Bersama tersebut telah ditanda-tangani di Palembang pada tanggal
+    <select id="tanggal2"><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select>
+    <select id="bulan2"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option>November</option><option>Desember</option></select>
+    <select id="tahun2"><option>2025</option><option>2026</option><option>2027</option></select>
+  </p>
+
+  <p class="indent" style="margin-top:30pt;">
+    Demikian dibuat Akta Pendaftaran Perjanjian Bersama ini yang ditandatangani oleh Panitera Pengadilan Negeri Palembang Kelas IA Khusus dan Kuasa Pemohon Pendaftaran Perjanjian Bersama
+    <input type="text" id="kuasaNama" style="width:100pt">, selaku
+    <input type="text" id="kuasaJabatan" style="width:100pt">. Sebagaimana Surat Kuasa tanggal
+    <select id="tSurat"><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select>
+    <select id="bSurat"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option>November</option><option>Desember</option></select>
+    <select id="ySurat"><option>1990</option><option>1991</option><option>1992</option><option>1993</option><option>1994</option><option>1995</option><option>1996</option><option>1997</option><option>1998</option><option>1999</option><option>2000</option><option>2001</option><option>2002</option><option>2003</option><option>2004</option><option>2005</option><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select>
+    dan
+    <select id="yUndang"><option>1980</option><option>1981</option><option>1982</option><option>1983</option><option>1984</option><option>1985</option><option>1986</option><option>1987</option><option>1988</option><option>1989</option><option>1990</option><option>1991</option><option>1992</option><option>1993</option><option>1994</option><option>1995</option><option>1996</option><option>1997</option><option>1998</option><option>1999</option><option>2000</option><option>2001</option><option>2002</option><option>2003</option><option>2004</option><option>2005</option><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select>.
+  </p>
+
+  <table style="width:100%;margin-top:40pt">
+    <tr>
+      <td class="sign-box">Kuasa Pemohon Pendaftaran,<br><br><input type="text" id="ttdKuasa" placeholder="( Nama Kuasa Pemohon )"></td>
+      <td class="sign-box">Panitera,<br><br><input type="text" id="ttdPanitera" placeholder="( Nama Panitera )"></td>
+    </tr>
+  </table>
+
+  <button id="btnSimpan" type="button">Simpan Akta</button>
+</div>
+
+<div class="btn-nav">
+  <button type="button" class="btn-kembali" onclick="window.location.href='second.html'">Kembali</button>
+  <button type="button" class="btn-lihat" onclick="window.location.href='data.html'">Lihat Data</button>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const isAdmin = (params.get('mode') || 'user') === 'admin';
+
+window.addEventListener('DOMContentLoaded', () => {
+  const nomorAkta = document.getElementById('nomorAkta');
+  if (!isAdmin) {
+    nomorAkta.disabled = true;
+    nomorAkta.placeholder = "(Nomor akan diisi oleh pengadilan)";
+    nomorAkta.style.backgroundColor = "#f0f0f0";
+  } else {
+    nomorAkta.disabled = false;
+    nomorAkta.placeholder = "Nomor Akta";
+  }
+});
+
+function addRow(containerId) {
+  const container = document.getElementById(containerId);
+  const div = document.createElement('div');
+  div.className = 'data-row';
+  div.innerHTML = `
+    <input type="text" class="label-input" value="Nama" style="width:70pt;border:none;border-bottom:1.5px solid #000;background:transparent;font-family:'Times New Roman',serif;font-size:11pt" placeholder="Label">
+    <span class="colon">:</span>
+    <input type="text" placeholder="Isi data" required>
+    <button type="button" class="del-btn" onclick="removeRow(this,'${containerId}')">X</button>
+  `;
+  container.appendChild(div);
+}
+function removeRow(btn, containerId) { btn.parentNode.remove(); }
+function toggleDel(containerId, btn) {
+  const container = document.getElementById(containerId);
+  const rows = container.querySelectorAll('.del-btn');
+  rows.forEach(x => x.style.display = x.style.display === 'inline-block' ? 'none' : 'inline-block');
+  btn.textContent = btn.textContent === 'Hapus Kolom' ? 'Batal' : 'Hapus Kolom';
+}
+
+document.getElementById('btnSimpan').addEventListener('click', () => {
+  // cuma cek input text yang wajib isi
+  const wajib = [...document.querySelectorAll('input[type="text"]')]
+                .filter(el => !(!isAdmin && el.id === 'nomorAkta'))
+                .filter(el => !el.value.trim());
+
+  if (wajib.length) {
+    alert('Masih ada kolom wajib yang kosong!');
+    wajib[0].focus();
+    return;
+  }
+
+  // ambil data
+  function extract(containerId) {
+    const data = {};
+    document.querySelectorAll(`#${containerId} .data-row`).forEach(r => {
+      const label = (r.querySelector('.label-input') || r.children[0]).value.trim();
+      const val   = (r.children[2] || r.children[1]).value.trim();
+      if (label && val) data[label] = val;
+    });
+    return data;
+  }
+
+  const entry = {
+    nomorAkta: isAdmin ? document.getElementById('nomorAkta').value.trim() : '-',
+    pihak1: extract('pihak1'),
+    atasNama1: document.getElementById('atasNama1').value.trim(),
+    pihak2: extract('pihak2'),
+    atasNama2: document.getElementById('atasNama2').value.trim(),
+    kuasaNama: document.getElementById('kuasaNama').value.trim(),
+    kuasaJabatan: document.getElementById('kuasaJabatan').value.trim(),
+    ttdKuasa: document.getElementById('ttdKuasa').value.trim(),
+    ttdPanitera: document.getElementById('ttdPanitera').value.trim()
+  };
+
+  const list = JSON.parse(localStorage.getItem('savedEntries') || '[]');
+  list.push(entry);
+  localStorage.setItem('savedEntries', JSON.stringify(list));
+  alert('Akta tersimpan!');
+});
+</script>
+</body>
+</html>

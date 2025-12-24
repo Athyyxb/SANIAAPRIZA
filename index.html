@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Data Entry + Kolom Custom</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: url(dg.jpg); }
+    .container { max-width: 700px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,.1); }
+    .field-group { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+    .field-group input[type=text] { flex: 1; padding: 7px 12px; border: 1px solid #ccc; border-radius: 6px; }
+    .delIcon { display: none; cursor: pointer; font-size: 20px; color: #c00; margin-left: 6px; }
+    .btn-col { background: #555; color: #fff; }
+    .selectRadio { position: absolute; top: 8px; right: 8px; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #e74c3c; background: #fff; display: none; }
+    .selectRadio.checked { background: #e74c3c; }
+    .blockWrapper { position: relative; padding: 20px; border: 1px solid #ddd; margin-bottom: 20px; border-radius: 6px; transition: border .2s; }
+    .selectDelete { border: 2px solid #e74c3c; cursor: pointer; }
+    button { margin: 6px 6px 0 0; border: none; padding: 8px 18px; font-size: 14px; border-radius: 6px; cursor: pointer; }
+    .btn-add { background: linear-gradient(135deg, #1e90ff, #00bfff); color: #fff; }
+    .btn-del { background: linear-gradient(135deg, #c0392b, #e74c3c); color: #fff; }
+    .btn-kembali, .btn-lihat { position: fixed; bottom: 80px; z-index: 999; background: linear-gradient(135deg, #006400, #228B22); color: #fff; border: none; padding: 12px 24px; border-radius: 30px; text-decoration: none; }
+    .btn-kembali { left: 100px; } .btn-lihat { right: 85px; }
+    .wrapper-container { margin-bottom: 30px; padding: 15px; border: 2px solid #ddd; border-radius: 8px; background-color: #f9f9f9; }
+    .wrapper-container h2 { margin-bottom: 10px; text-align: center; font-size: 20px; color: #333; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <p style="text-align: center; font-weight: bold; margin: 0 0 20px 0;">
+    Semua Data Diisi Sesuai Perjanjian Bersama Asli
+  </p>
+
+  <form id="formEntry">
+    <div class="wrapper-container" id="p1Wrapper">
+      <h2>Data Pihak 1</h2>
+    </div>
+    <div class="wrapper-container" id="p2Wrapper">
+      <h2>Data Pihak 2</h2>
+    </div>
+    <br><br>
+    <button type="submit">Simpan data</button>
+  </form>
+</div>
+
+<a href="second.html" class="btn-kembali">Kembali</a>
+<a href="data.html" class="btn-lihat">Lihat Data</a>
+
+<script>
+  let p1Counter = 0, p2Counter = 0;
+  let selected = { p1: [], p2: [] };
+  let inDeleteMode = { p1: false, p2: false };
+
+  const labelNames = [
+    "Cont. Nama Pihak yang mengajukan",
+    "Cont. Nomor Identitas (NIK)",
+    "Cont. Tempat, Tanggal Lahir",
+    "Cont. Agama",
+    "Cont. Pekerjaan",
+    "Cont. Kewarganegaraan",
+    "Cont. Alamat",
+  ];
+
+  function addCol(containerId, prefix) {
+    const div = document.createElement('div');
+    div.className = 'field-group';
+    const n = document.querySelectorAll(`#${containerId} .field-group`).length + 1;
+    const label = labelNames[n - 1] || "Label Kolom " + n;
+    div.innerHTML = `
+      <input type="text" placeholder="${label}" name="label${n}_${prefix}">
+      <input type="text" placeholder="Isi kolom" name="value${n}_${prefix}">
+      <span class="delIcon" onclick="this.parentElement.remove();">🗑️</span>`;
+    document.getElementById(containerId).appendChild(div);
+  }
+
+  function toggleDeleteColumn(btn, containerId) {
+    const icons = document.querySelectorAll(`#${containerId} .delIcon`);
+    const hide = btn.textContent === 'Batal';
+    icons.forEach(i => i.style.display = hide ? 'none' : 'inline');
+    btn.textContent = hide ? 'Hapus Kolom' : 'Batal';
+  }
+
+  function selectBlock(el, type) {
+    if (!inDeleteMode[type]) return;
+    el.classList.toggle('selectDelete');
+    const idx = selected[type].indexOf(el);
+    idx === -1 ? selected[type].push(el) : selected[type].splice(idx, 1);
+  }
+
+  function updateBlockNumbers(containerId) {
+    const blocks = document.querySelectorAll(`#${containerId} .blockWrapper`);
+    blocks.forEach((block, index) => {
+      const h3 = block.querySelector('h3');
+      if (h3) h3.textContent = `${index + 1}. DATA ${containerId === 'p1Wrapper' ? 'PIHAK 1' : 'PIHAK 2'}`;
+    });
+  }
+
+  function toggleDeleteWrapper(type) {
+    if (selected[type].length) {
+      selected[type].forEach(b => b.remove());
+      selected[type] = [];
+      inDeleteMode[type] = false;
+      document.querySelectorAll(`#${type}Wrapper .selectRadio`).forEach(r => r.style.display = 'none');
+      updateBlockNumbers(type === 'p1' ? 'p1Wrapper' : 'p2Wrapper');
+      return;
+    }
+    inDeleteMode[type] = !inDeleteMode[type];
+    document.querySelectorAll(`#${type}Wrapper .selectRadio`).forEach(r => r.style.display = inDeleteMode[type] ? 'inline-block' : 'none');
+    selected[type] = [];
+  }
+
+  function updateGlobalButtons() {
+    ['p1Wrapper', 'p2Wrapper'].forEach(id => {
+      const wrapper = document.getElementById(id);
+      wrapper.querySelectorAll('.globalBtnGroup').forEach(b => b.remove());
+      const type = id === 'p1Wrapper' ? 'p1' : 'p2';
+      const group = document.createElement('div');
+      group.className = 'globalBtnGroup';
+      group.style.marginTop = '10px';
+      group.innerHTML = `
+        <button type="button" class="btn-add" onclick="add${type.toUpperCase()}()">Tambah Data ${type === 'p1' ? 'Pihak 1' : 'Pihak 2'}</button>
+        <button type="button" class="btn-del" onclick="toggleDeleteWrapper('${type}')">Hapus Data ${type === 'p1' ? 'Pihak 1' : 'Pihak 2'}</button>`;
+      wrapper.appendChild(group);
+    });
+  }
+
+  function addP1() {
+    p1Counter++;
+    const wrapper = document.getElementById('p1Wrapper');
+    const blocksNow = wrapper.querySelectorAll('.p1-block').length + 1;
+    const block = document.createElement('div');
+    block.className = 'p1-block blockWrapper';
+    block.innerHTML = `
+      <span class="selectRadio" onclick="selectBlock(this.parentElement, 'p1')"></span>
+      <h3>${blocksNow}. DATA PIHAK 1</h3>
+      <div class="cols" id="p1_${p1Counter}"></div>
+      <button type="button" class="btn-col" onclick="addCol('p1_${p1Counter}', 'p1_${p1Counter}')">+ Tambah Kolom</button>
+      <button type="button" class="btn-col" onclick="toggleDeleteColumn(this,'p1_${p1Counter}')">Hapus Kolom</button>
+    `;
+    wrapper.appendChild(block);
+    for (let i = 1; i <= 7; i++) addCol(`p1_${p1Counter}`, 'p1');
+    updateGlobalButtons();
+  }
+
+  function addP2() {
+    p2Counter++;
+    const wrapper = document.getElementById('p2Wrapper');
+    const blocksNow = wrapper.querySelectorAll('.p2-block').length + 1;
+    const block = document.createElement('div');
+    block.className = 'p2-block blockWrapper';
+    block.innerHTML = `
+      <span class="selectRadio" onclick="selectBlock(this.parentElement, 'p2')"></span>
+      <h3>${blocksNow}. DATA PIHAK 2</h3>
+      <div class="cols" id="p2_${p2Counter}"></div>
+      <button type="button" class="btn-col" onclick="addCol('p2_${p2Counter}', 'p2_${p2Counter}')">+ Tambah Kolom</button>
+      <button type="button" class="btn-col" onclick="toggleDeleteColumn(this,'p2_${p2Counter}')">Hapus Kolom</button>
+    `;
+    wrapper.appendChild(block);
+    for (let i = 1; i <= 7; i++) addCol(`p2_${p2Counter}`, 'p2');
+    updateGlobalButtons();
+  }
+
+  /* ---------- simpan + otomatis garis pemisah ---------- */
+  document.getElementById('formEntry').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const saved = JSON.parse(localStorage.getItem('savedEntries') || '[]');
+
+    /* tambahkan garis pemisah otomatis */
+    saved.push({ pemisah: true });
+
+    /* pihak 1 */
+    document.querySelectorAll('#p1Wrapper .blockWrapper').forEach(b => {
+      const obj = {};
+      b.querySelectorAll('.field-group').forEach(g => {
+        const l = g.querySelector('input[name^="label"]').value.trim();
+        const v = g.querySelector('input[name^="value"]').value.trim();
+        if (l && v) obj[l] = v;
+      });
+      if (Object.keys(obj).length) saved.push({ pihak1: obj });
+    });
+
+    /* pihak 2 */
+    document.querySelectorAll('#p2Wrapper .blockWrapper').forEach(b => {
+      const obj = {};
+      b.querySelectorAll('.field-group').forEach(g => {
+        const l = g.querySelector('input[name^="label"]').value.trim();
+        const v = g.querySelector('input[name^="value"]').value.trim();
+        if (l && v) obj[l] = v;
+      });
+      if (Object.keys(obj).length) saved.push({ pihak2: obj });
+    });
+
+    localStorage.setItem('savedEntries', JSON.stringify(saved));
+    alert('Data berhasil disimpan!');
+    window.location.href = 'data.html';
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    addP1(); addP2();
+  });
+</script>
+</body>
+</html>

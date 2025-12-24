@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bootstrap Theme Company Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <style>
+body {
+      background-image: url("phi.jpg");
+      background-repeat: no-repeat;
+      background-attachment: fixed;  
+      background-size:cover;
+      color: white;
+}
+
+img {
+  margin-top: 100px; 
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1{
+  text-align: center;
+  font-family:'Courier New', Courier, monospace;
+  font-stretch: expanded;
+  color: white;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+  
+ }
+
+  @keyframes slide {
+    0% {
+      opacity: 0;
+      transform: translateY(70%);
+    } 
+    100% {
+      opacity: 1;
+      transform: translateY(0%);
+    }
+  }
+  @-webkit-keyframes slide {
+    0% {
+      opacity: 0;
+      -webkit-transform: translateY(70%);
+    } 
+    100% {
+      opacity: 1;
+      -webkit-transform: translateY(0%);
+    }
+  }
+  @media screen and (max-width: 768px) {
+    .col-sm-4 {
+      text-align: center;
+      margin: 25px 0;
+    }
+    .btn-lg {
+      width: 100%;
+      margin-bottom: 35px;
+    }
+  }
+  @media screen and (max-width: 480px) {
+    .logo {
+      font-size: 150px;
+    }
+  }
+  .btn-daftar {
+  font-size: 1.5rem;
+  padding: 15px 20px;
+
+  /* gradasi hijau */
+  background: linear-gradient(135deg, #006400, #228B22);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  transition: .3s;
+  display: inline-block;   /* agar <a> atau <button> sama */
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-daftar:hover {
+  background: linear-gradient(135deg, #228B22, #32CD32);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+}
+</style
+</head>
+<body>
+    <div class="container text-center">
+    <br><br>
+    <h1><strong>PENDAFTARAN AKTA PERJANJIAN BERSAMA <br>
+        PENGADILAN HUBUNGAN INDUSTRIAL<br>
+    (Pengadilan Negeri Palembang Kelas IA Khusus)</strong><br>
+    </h1>
+    <div class="row">
+      <div class="col-md-4">
+      </div>
+    <div style="text-align: center;">
+  <div style="display:flex; justify-content:center; margin-top:100px;">
+  <a href="second.html" class="btn-daftar">
+    <i class="glyphicon glyphicon-send"></i> Daftar Sekarang
+  </a>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Perjanjian Bersama</title>
+  <style>
+    body{font-family:"Times New Roman",serif;margin:40px;background:url(dg.jpg)}
+    .container{max-width:800px;margin:auto;background:#fff;padding:40px;border-radius:8px;box-shadow:0 0 10px rgba(0,0,0,.1);line-height:1.8}
+    .judul{text-align:center;font-size:1.6rem;font-weight:bold;margin-bottom:30px}
+    .line{margin:0;font-size:1rem;position:relative}
+    .pemisah{border:none;border-top:2px dashed #999;margin:30px 0}
+    /* 1 set aksi di judul blok */
+    .aksi{position:absolute;right:4px;top:2px;display:flex;gap:4px;font-size:11px}
+    .cetak-btn{background:#1e90ff;color:#fff;border:none;padding:3px 6px;border-radius:3px;cursor:pointer}
+    .opsi-row{display:none;gap:3px}
+    .opsi{background:#f1f1f1;border:1px solid #ccc;padding:2px 5px;border-radius:3px;cursor:pointer;font-size:10px}
+    .del{cursor:pointer;font-size:14px;color:#c0392b;font-weight:bold}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="judul">PERJANJIAN BERSAMA</h1>
+    <div id="letter"></div>
+    <a href="index.html" style="display:inline-block;margin-top:30px;background:linear-gradient(135deg,#006400,#228B22);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;">Kembali ke Form</a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    let data = JSON.parse(localStorage.getItem('savedEntries') || '[]');
+    const letter = document.getElementById('letter');
+
+    function render() {
+      if (data.length === 0) {
+        letter.innerHTML = '<p class="line">Belum ada data.</p>';
+        return;
+      }
+
+      let html = '';
+      let p1No = 1, p2No = 1;
+      let currentBlock = 0; // indeks blok saat ini (dipisah garis)
+
+      data.forEach((entry, idx) => {
+        if (entry.pemisah) {
+          html += '<hr class="pemisah">';
+          p1No = 1; p2No = 1; currentBlock++; return;
+        }
+
+        /* ---------- header blok (hanya 1 set aksi) ---------- */
+        if (entry.pihak1 && p1No === 1) {
+          html += `<p class="line"><strong>Yang bertanda tangan di bawah ini :</strong>
+                     <span class="aksi">
+                       <span id="ops-${currentBlock}" class="opsi-row">
+                         <button class="opsi" onclick="excelBlok(${currentBlock})">Excel</button>
+                         <button class="opsi" onclick="pdfBlok(${currentBlock})">PDF</button>
+                       </span>
+                       <button class="cetak-btn" onclick="tampilOpsi(${currentBlock})">Cetak</button>
+                       <span class="del" onclick="hapusBlok(${currentBlock})">🗑️</span>
+                     </span>
+                   </p>`;
+        }
+
+        if (entry.pihak1) {
+          html += `<p class="line">${p1No}. Data Pihak 1</p>`;
+          Object.entries(entry.pihak1).forEach(([l, v]) => html += `<p class="line">&nbsp;&nbsp;${l} : ${v}</p>`);
+          p1No++;
+        }
+
+        if (entry.pihak2 && p2No === 1) {
+          html += `<p class="line"><strong>Yang selanjutnya disebut PIHAK I</strong></p>`;
+        }
+
+        if (entry.pihak2) {
+          html += `<p class="line">${p2No}. Data Pihak 2</p>`;
+          Object.entries(entry.pihak2).forEach(([l, v]) => html += `<p class="line">&nbsp;&nbsp;${l} : ${v}</p>`);
+          p2No++;
+        }
+      });
+
+      letter.innerHTML = html;
+    }
+
+    function tampilOpsi(blockIdx) {
+      const ops = document.getElementById(`ops-${blockIdx}`);
+      ops.style.display = ops.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function hapusBlok(blockIdx) {
+      if (!confirm('Hapus seluruh blok ini?')) return;
+      const baru = data.filter((e, i) => hitungBlok(i) !== blockIdx);
+      localStorage.setItem('savedEntries', JSON.stringify(baru));
+      data = baru;
+      render();
+    }
+
+    function excelBlok(blockIdx) {
+      const rows = [['Pihak', 'Label', 'Value']];
+      data.forEach((e, i) => {
+        if (hitungBlok(i) !== blockIdx) return;
+        if (e.pihak1) Object.entries(e.pihak1).forEach(([l, v]) => rows.push(['Pihak 1', l, v]));
+        if (e.pihak2) Object.entries(e.pihak2).forEach(([l, v]) => rows.push(['Pihak 2', l, v]));
+      });
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      XLSX.utils.book_append_sheet(wb, ws, 'Perjanjian');
+      XLSX.writeFile(wb, `Perjanjian_Blok_${blockIdx}.xlsx`);
+    }
+
+    function pdfBlok(blockIdx) {
+      let isi = '';
+      data.forEach((e, i) => {
+        if (hitungBlok(i) !== blockIdx) return;
+        if (e.pihak1) {
+          isi += `<h3>Data Pihak 1</h3>`;
+          Object.entries(e.pihak1).forEach(([l, v]) => isi += `<p>${l} : ${v}</p>`);
+        }
+        if (e.pihak2) {
+          isi += `<h3>Data Pihak 2</h3>`;
+          Object.entries(e.pihak2).forEach(([l, v]) => isi += `<p>${l} : ${v}</p>`);
+        }
+      });
+      const win = window.open('', '', 'height=600,width=800');
+      win.document.write('<html><head><title>Cetak</title><style>body{font-family:Arial;margin:40px}</style></head><body>');
+      win.document.write(isi);
+      win.document.write('</body></html>');
+      win.document.close();
+      win.print();
+    }
+
+    function hitungBlok(idx) {
+      let blk = 0;
+      for (let i = 0; i <= idx; i++) if (data[i].pemisah) blk++;
+      return blk;
+    }
+
+    render();
+  </script>
+</body>
+</html>
